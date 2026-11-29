@@ -606,7 +606,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainUIManager
   mainObj: {fileID: 292296504}
   customObj: {fileID: 1382933368}
-  starSprite: {fileID: 0}
+  starVector: {fileID: 7388822144124034973, guid: 3542a146c4712004897fdb60304fa05e, type: 3}
+  arrowVector: {fileID: 7388822144124034973, guid: 424f7502421448941a4e008724213d5a, type: 3}
   animCustomAsset: {fileID: 9197481963319205126, guid: 48915087873bb574eb2952b1642a04f5, type: 3}
 --- !u!4 &1944537376
 Transform:

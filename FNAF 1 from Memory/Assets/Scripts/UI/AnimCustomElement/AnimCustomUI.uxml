@@ -4,9 +4,13 @@
             <ui:Image name="anim-img" src="" class="anim-img"/>
             <ui:TextElement name="name-text" text="" class="anim-name"/>
             <ui:Box name="dif-box" class="dif-box">
-                <ui:Button name="down-btn" text="&lt;" class="down-btn dif-btn"/>
+                <ui:Button name="down-btn" class="down-btn dif-btn">
+                    <ui:Image name="down-img" />
+                </ui:Button>
                 <ui:TextElement name="dif-text" text="0" class="dif"/>
-                <ui:Button name="up-btn" text="&gt;" class="up-btn dif-btn"/>
+                <ui:Button name="up-btn" class="up-btn dif-btn">
+                    <ui:Image name="up-img" />
+                </ui:Button>
             </ui:Box>
         </ui:Box>
     </AnimCustom>

@@ -73,3 +73,13 @@ Button {
 	background-color: rgba(0, 0, 0, 1);
 	border-color: rgba(0, 0, 0, 1);
 }
+
+#up-img, #down-img {
+	height: 100%;
+	width: 100%;
+}
+
+#up-img {
+	scale: -1 1;
+	transform-origin: center;
+}

@@ -24,7 +24,10 @@ public class MainUIManager : MonoBehaviour
 
     Box starBox;
     [SerializeField]
-    Sprite starSprite;
+    VectorImage starVector;
+
+    [SerializeField]
+    VectorImage arrowVector;
 
     Box animInfoBox;
     List<Box> difBoxes;
@@ -185,7 +188,7 @@ public class MainUIManager : MonoBehaviour
         {
             Image newStar = new()
             {
-                sprite = starSprite
+                vectorImage = starVector
             };
 
             starBox.Add(newStar);
@@ -222,22 +225,13 @@ public class MainUIManager : MonoBehaviour
 
     private void PopulateAnimCustom()
     {
-        //AnimData[] anims = new AnimData[GameManager.Singleton.Anims.Length];
-
-        //foreach (AnimData anim in GameManager.Singleton.Anims)
-        //{
-        //    anims[(int)anim.animatronic] = anim;
-        //}
-
         foreach (AnimData anim in GameManager.Singleton.Anims)
         {
-            Debug.Log(anim.animatronic);
             if (anim.animatronic == AnimatronicEnum.GoldenFreddy) continue;
 
             var element = animCustomAsset.Instantiate();
             AnimCustom animCustom = element.Q<AnimCustom>();
             animCustom.InitAnimCustom(anim.animName, anim.mugshot);
-            Debug.Log(anim.animatronic.ToString());
             animInfoBox.Add(animCustom);
         }
 
@@ -254,7 +248,12 @@ public class MainUIManager : MonoBehaviour
 
             if (setOn)
             {
+                Image upImage = upBtn.Q<Image>("up-img");
+                upImage.vectorImage = arrowVector;
                 upBtn.clicked += () => ChangeDifCount(difElement, true);
+
+                Image downImage = downBtn.Q<Image>("down-img");
+                downImage.vectorImage = arrowVector;
                 downBtn.clicked += () => ChangeDifCount(difElement, false);
             }
             else
