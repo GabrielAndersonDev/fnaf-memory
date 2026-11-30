@@ -1,15 +1,19 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/CustomNightUI/CustomNightUSS.uss?fileID=7433441132597879392&amp;guid=e2b61a5dd775bb848be50ac9612a7bbc&amp;type=3#CustomNightUSS"/>
     <AnimCustom>
         <ui:Box name="anim-custom-box" class="anim-box">
-            <ui:Image name="anim-img" src="" class="anim-img"/>
+            <ui:Box name="anim-img-box" class="anim-img-box">
+                <ui:Image name="anim-img" class="anim-img" />
+            </ui:Box>
+            
             <ui:TextElement name="name-text" text="" class="anim-name"/>
             <ui:Box name="dif-box" class="dif-box">
                 <ui:Button name="down-btn" class="down-btn dif-btn">
-                    <ui:Image name="down-img" />
+                    <ui:Image name="down-img" class="down-img"/>
                 </ui:Button>
                 <ui:TextElement name="dif-text" text="0" class="dif"/>
                 <ui:Button name="up-btn" class="up-btn dif-btn">
-                    <ui:Image name="up-img" />
+                    <ui:Image name="up-img" class="up-img"/>
                 </ui:Button>
             </ui:Box>
         </ui:Box>

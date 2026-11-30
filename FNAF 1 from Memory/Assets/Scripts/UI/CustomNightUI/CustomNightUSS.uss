@@ -7,79 +7,106 @@
 #root {
 	height: 100%;
 	width: 100%;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	justify-content: space-evenly;
+	align-items: stretch;
+	align-content: stretch;
 }
 
 #title {
 	font-size: 60px;
-	width: 100%;
 	-unity-text-align: middle-center;
-	margin-top: 5%;
 }
 
 #anim-info-box {
 	flex-direction: row;
-	justify-content: space-around;
+	justify-content: center;
 	align-content: center;
-	align-items: center;
+	align-items: stretch;
 	padding-left: 8%;
 	padding-right: 8%;
 }
 
 #nav-btn-box {
-	width: 100%;
 	flex-direction: row;
 	justify-content: space-between;
 	padding-left: 10%;
 	padding-right: 10%;
-	margin-bottom: 3%;
-	font-size: 20px;
 }
 
 #nav-btn-box Button {
 	width: 20%;
+	font-size: 20px;
 }
 
 AnimCustom {
-	height: 65%;
+	height: auto;
+	width: auto;
+	flex-grow: 1;
+	align-self: center;
 }
 
-.dif-box {
-	padding-left: 20px;
-	padding-right: 20px;
-	flex-direction: row;
-	align-content: center;
-	justify-content: space-between;
+.anim-box {
+	height: auto;
+	width: auto;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	flex-wrap: nowrap;
 }
 
-.dif-btn {
-	font-size: 60px;
-}
-
-.dif {
-	width: 20%;
-	font-size: 60px;
+.anim-img {
+	height: auto;
+	width: auto;
+	-unity-background-scale-mode: scale-and-crop;
 }
 
 .anim-name {
 	font-size: 25px;
+	-unity-text-generator: advanced;
+	-unity-text-auto-size: best-fit 20px 40px;
+}
+
+.dif-box {
+	width: auto;
+	height: auto;
+	flex-basis: auto;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-content: center;
+	justify-content: center;
+	align-items: stretch;
+	aspect-ratio: 2.8;
+	flex: 0 0 auto;
+}
+
+.dif {
+	-unity-text-generator: advanced;
+	-unity-text-auto-size: best-fit 45px 60px;
+	flex-grow: 1.5;
 }
 
 .anim-name, .dif {
 	-unity-text-align: middle-center;
 }
 
-Button {
-	-unity-text-align: middle-center;
-	background-color: rgba(0, 0, 0, 1);
-	border-color: rgba(0, 0, 0, 1);
+.dif-box Button {
+	margin: 0;
+	padding: 0;
+	flex-grow: 1;
+	height: auto;
+	width: auto;
+	flex: none;
 }
 
-#up-img, #down-img {
+.up-img, .down-img {
 	height: 100%;
-	width: 100%;
+	width: auto;
+	aspect-ratio: 0.743;
 }
 
-#up-img {
+.up-img {
 	scale: -1 1;
 	transform-origin: center;
 }
