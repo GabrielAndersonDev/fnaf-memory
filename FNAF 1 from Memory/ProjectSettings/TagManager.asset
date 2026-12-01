@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Main
   - CustomNight
+  - EventSystem
   layers:
   - Default
   - TransparentFX

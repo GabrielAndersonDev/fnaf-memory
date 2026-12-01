@@ -43,6 +43,7 @@ public class AIManager : MonoBehaviour
     {
         if (Singleton != null && Singleton != this)
         {
+            gameObject.SetActive(false);
             Destroy(gameObject);
             return;
         }

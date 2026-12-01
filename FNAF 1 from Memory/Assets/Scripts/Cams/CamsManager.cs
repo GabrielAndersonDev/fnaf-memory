@@ -114,7 +114,6 @@ public class CamsManager : MonoBehaviour
         }
 
         inCams = !inCams;
-        Debug.Log("CameraFlip "  + inCams);
 
         if (inCams)
         {

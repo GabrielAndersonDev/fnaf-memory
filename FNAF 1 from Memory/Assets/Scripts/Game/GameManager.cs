@@ -39,12 +39,12 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        else
-        {
-            Singleton = this;
-            DontDestroyOnLoad(gameObject);
-        }
 
+        Singleton = this;
+        DontDestroyOnLoad(gameObject);
+
+
+        inputSystem = GameObject.FindWithTag("EventSystem").GetComponent<InputSystemUIInputModule>();
         CustomDifficulty = AnimDifficulty.CreateInstance<AnimDifficulty>();
         AnimsOrder();
     }
@@ -67,11 +67,6 @@ public class GameManager : MonoBehaviour
         point = inputSystem.point;
         interact = inputSystem.leftClick;
         move = inputSystem.move;
-    }
-
-    private void OnDisable()
-    {
-        inputSystem.actionsAsset.Disable();
     }
 
     private void Update()
@@ -129,6 +124,7 @@ public class GameManager : MonoBehaviour
     private void EndGame(bool isNightWon)
     {
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+        inputSystem = GameObject.FindWithTag("EventSystem").GetComponent<InputSystemUIInputModule>();
         SaveManager.Singleton.SaveNight(isNightWon);
     }
 

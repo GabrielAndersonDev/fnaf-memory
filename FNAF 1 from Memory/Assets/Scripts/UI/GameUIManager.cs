@@ -273,7 +273,7 @@ public class GameUIManager : MonoBehaviour
 
     public void PlayJumpscare(AnimatronicEnum anim, bool isCamUp)
     {
-        Debug.Log("You just got JUMPSCARED!!! LOSER!!!!");
+        Debug.Log("You just got JUMPSCARED by " + anim + "!!! LOSER!!!!");
 
         if (isCamUp)
         {

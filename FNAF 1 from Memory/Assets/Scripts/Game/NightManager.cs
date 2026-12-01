@@ -18,6 +18,7 @@ public class NightManager : MonoBehaviour
     {
         if (Singleton != null && Singleton != this)
         {
+            gameObject.SetActive(false);
             Destroy(gameObject);
         }
         else

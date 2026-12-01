@@ -7,6 +7,7 @@
 #root {
 	height: 100%;
 	width: 100%;
+	padding-top: 10%;
 }
 
 #main-holder {
@@ -23,7 +24,6 @@
 	-unity-text-align: lower-left;
 	width: 100%;
 	height: 45%;
-	margin-top: 10%;
 	padding-bottom: 10%;
 }
 
@@ -34,32 +34,47 @@
 
 #nav {
 	height: 50%;
+	margin-bottom: 10px;
+}
 
+#start-btn-box {
+	border-width: 0;
+	height: auto;
+
+}
+
+.standard-btn, #start-btn-box {
+	-unity-text-align: middle-left;
+	-unity-text-generator: advanced;
+	-unity-text-auto-size: best-fit 20px 40px;
+	align-self: flex-start;
+	width: auto;
+	flex-grow: 1;
+}
+
+.continue {
+	margin-bottom: 15%;
 }
 
 Button {
-	-unity-text-align: middle-left;
-	-unity-text-generator: advanced;
-	-unity-text-auto-size: best-fit 25px 45px;
-	align-self: flex-start;
-	height: 25%;
-	width: auto;
-}
-
-#start-game-btn {
-	width: 100%;
+	padding: 0;
+	margin: 0;
 }
 
 #night-text {
-	width: 100%;
-	height: 25%;
 	-unity-text-generator: advanced;
-	-unity-text-auto-size: best-fit 10px 30px;
-	position: absolute;
+	-unity-text-auto-size: best-fit 10px 20px;
 	-unity-text-align: lower-left;
-	padding-left: 7%;
+	padding-left: 10%;
+	min-height: 10px;
 }
 
 #star-box {
-	height: 6%;
+	flex-direction: row;
+	justify-content: flex-start;
+	height: 10%;
+}
+
+#star-box Image {
+	margin-right: 4%;
 }

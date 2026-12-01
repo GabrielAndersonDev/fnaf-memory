@@ -2,6 +2,7 @@
     <Style src="project://database/Assets/Scripts/UI/CustomNightUI/CustomNightUSS.uss?fileID=7433441132597879392&amp;guid=e2b61a5dd775bb848be50ac9612a7bbc&amp;type=3#CustomNightUSS"/>
     <ui:VisualElement name="root">
         <ui:TextElement name="title" text="Custom Night" />
+
         <ui:Box name="anim-info-box">
         </ui:Box>
 

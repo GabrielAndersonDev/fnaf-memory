@@ -4,12 +4,13 @@
         <ui:Box name="main-holder">
             <ui:TextElement name="title" text="&lt;line-height=125%&gt;Five Nights At Freddy's&lt;/line-height&gt;" />
             <ui:Box name="nav">
-                <ui:Button name="start-game-btn" text="New Game">
+                <ui:Box name="start-btn-box">
+                    <ui:Button name="start-game-btn" text="New Game" />
                     <ui:TextElement name="night-text" text="" />
-                </ui:Button>
-                <ui:Button name="night-six-btn" text="Night 6" />
-                <ui:Button name="custom-night-btn" text="Custom Night" />
-                <ui:Button name="quit-game-btn" text="Quit" />
+                </ui:Box>
+                <ui:Button name="night-six-btn" class="standard-btn" text="Night 6" />
+                <ui:Button name="custom-night-btn" class="standard-btn" text="Custom Night" />
+                <ui:Button name="quit-game-btn" class="standard-btn" text="Quit" />
             </ui:Box>
             <ui:Box name="star-box">
             </ui:Box>

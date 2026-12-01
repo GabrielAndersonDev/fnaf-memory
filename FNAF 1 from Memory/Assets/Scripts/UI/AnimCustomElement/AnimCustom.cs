@@ -14,6 +14,7 @@ public partial class AnimCustom : VisualElement
     {
         NameText.text = name;
         AnimSprite.sprite = sprite;
+        AnimSprite.scaleMode = ScaleMode.ScaleAndCrop;
     }
 
     public AnimCustom() { }

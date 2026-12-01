@@ -22,6 +22,7 @@ public abstract class AnimData : ScriptableObject
     public virtual void InitAnim(int dif)
     {
         difficulty = dif;
+        isStalled = false;
     }
 
     public virtual IEnumerator AnimatronicRoutine(WaitForSeconds waitTime, bool stallRun, WaitForSeconds stallTime)
