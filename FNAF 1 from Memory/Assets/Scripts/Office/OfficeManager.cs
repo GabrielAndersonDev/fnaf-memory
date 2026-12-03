@@ -44,6 +44,8 @@ public class OfficeManager : MonoBehaviour
 
     float maxMoveDistanceX;
 
+    public Texture2D[] layers;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -177,6 +179,38 @@ public class OfficeManager : MonoBehaviour
         {
             officeOverlayRenderer.sprite = null;
         }
+    }
+
+    // remove when finished doing texture
+    public Texture2D CombineTextures(Texture2D[] textureLayers)
+    {
+        if (textureLayers == null || textureLayers.Length == 0)
+        {
+            Debug.LogError("OfficeManager: TextureLayers is either null or empty.");
+            Debug.Break();
+        }
+
+        int width = textureLayers[0].width;
+        int height = textureLayers[0].height;
+
+        Texture2D finalTexture = new(width, height, TextureFormat.RGBA32, false);
+
+        Color[] finalPixels = textureLayers[0].GetPixels();
+
+        for (int i = 1; i < textureLayers.Length; i++)
+        {
+            Color[] layerPixels = textureLayers[i].GetPixels();
+
+            for (int p = 0; p < finalPixels.Length; p++)
+            {
+                finalPixels[p] = Color.Lerp(finalPixels[p], layerPixels[p], layerPixels[p].a);
+            }
+        }
+
+        finalTexture.SetPixels(finalPixels);
+        finalTexture.Apply();
+
+        return finalTexture;
     }
 
     private void OnOutage()
