@@ -30,6 +30,9 @@ public class OfficeManager : MonoBehaviour
 
     [SerializeField]
     SpriteRenderer officeSprite;
+
+    [SerializeField]
+    Material officeMaterial;
     [SerializeField]
     Sprite outageOffice;
 
@@ -42,9 +45,11 @@ public class OfficeManager : MonoBehaviour
     [SerializeField]
     float baseSpeed;
 
-    float maxMoveDistanceX;
+    [SerializeField]
+    float maxCameraAngle;
 
-    public Texture2D[] layers;
+    // this should have a min of -1 max of 1 where max is the left edge and min is right edge of sprite
+    float cameraAngle;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -87,16 +92,6 @@ public class OfficeManager : MonoBehaviour
         BtnPressed.Invoke(isLeft, isLight, isPressed);
     }
 
-    private void CalcSpriteWidth()
-    {
-        float spriteWidth = officeSprite.bounds.size.x;
-
-        float camHeight = mainCamera.orthographicSize * 2f;
-        float camWidth = camHeight * mainCamera.aspect;
-
-        maxMoveDistanceX = Mathf.Abs((spriteWidth - camWidth) / 2);
-    }
-
     private void OnDisable()
     {
         PowerManager.Singleton.PowerOutage -= OnOutage;
@@ -111,12 +106,12 @@ public class OfficeManager : MonoBehaviour
             return;
         }
 
-        CalcSpriteWidth();
         MouseScreenCheck();
     }
 
     void MouseScreenCheck()
     {
+        // change this to ONLY be controlled by shader ??
         if (CamsManager.Singleton.inCams)
         {
             return;
@@ -129,32 +124,35 @@ public class OfficeManager : MonoBehaviour
 
         float transformSpeed;
 
-
-        // check left
-        if (mousePos.x <= minLeftPos
-            && officeSprite.gameObject.transform.position.x < maxMoveDistanceX)
+        if (Mathf.Abs(cameraAngle) <= maxCameraAngle)
         {
-            transformSpeed = baseSpeed * Mathf.Abs(mousePos.x - minLeftPos);
-            officeSprite.gameObject.transform.Translate(transformSpeed * Time.deltaTime, 0, 0);
+            if (mousePos.x <= minLeftPos
+                && cameraAngle > -maxCameraAngle)
+            {
+                transformSpeed = baseSpeed * Mathf.Abs(mousePos.x - minLeftPos);
+                cameraAngle += -transformSpeed * Time.deltaTime;
+            }
+
+            if (mousePos.x >= minRightPos
+                && cameraAngle < maxCameraAngle)
+            {
+                transformSpeed = baseSpeed * Mathf.Abs(mousePos.x - minRightPos);
+                cameraAngle += transformSpeed * Time.deltaTime;
+            }
+        }
+        else
+        {
+            if (cameraAngle > maxCameraAngle)
+            {
+                cameraAngle = maxCameraAngle;
+            }
+            if (cameraAngle < -maxCameraAngle)
+            {
+                cameraAngle = -maxCameraAngle;
+            }
         }
 
-        // check right
-        if (mousePos.x >= minRightPos
-            && officeSprite.gameObject.transform.position.x > -maxMoveDistanceX)
-        {
-            transformSpeed = baseSpeed * (mousePos.x - minRightPos);
-            officeSprite.gameObject.transform.Translate(-transformSpeed * Time.deltaTime, 0, 0);
-        }
-
-        if (officeSprite.gameObject.transform.position.x > maxMoveDistanceX)
-        {
-            officeSprite.gameObject.transform.position = new Vector3(maxMoveDistanceX, 0, 0);
-        }
-
-        if (officeSprite.gameObject.transform.position.x < -maxMoveDistanceX)
-        {
-            officeSprite.gameObject.transform.position = new Vector3(-maxMoveDistanceX, 0, 0);
-        }
+        officeMaterial.SetFloat("_camera_angle", cameraAngle);
     }
 
     public void DoorLightView(bool isLeft, bool isOn)
