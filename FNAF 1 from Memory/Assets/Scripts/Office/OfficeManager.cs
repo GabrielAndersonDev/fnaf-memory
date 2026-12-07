@@ -3,6 +3,7 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class OfficeManager : MonoBehaviour
 {
@@ -37,10 +38,12 @@ public class OfficeManager : MonoBehaviour
     Sprite outageOffice;
 
     [SerializeField]
-    SpriteRenderer officeOverlayRenderer;
+    RawImage officeOverlayImg;
+    [SerializeField]
+    Camera officeOverlayCam;
 
     [SerializeField]
-    Camera mainCamera;
+    SpriteRenderer officeOverlayRenderer;
 
     [SerializeField]
     float baseSpeed;
@@ -68,6 +71,7 @@ public class OfficeManager : MonoBehaviour
     {
         PowerManager.Singleton.PowerOutage += OnOutage;
         AIManager.Singleton.GFreddyInOffice += GFreddyToggle;
+        GameManager.Singleton.interact.performed += OnMouseClick;
 
         AssignButtons();
     }
@@ -95,6 +99,7 @@ public class OfficeManager : MonoBehaviour
     {
         PowerManager.Singleton.PowerOutage -= OnOutage;
         AIManager.Singleton.GFreddyInOffice -= GFreddyToggle;
+        GameManager.Singleton.interact.performed -= OnMouseClick;
     }
 
     // mouse position set
@@ -154,6 +159,46 @@ public class OfficeManager : MonoBehaviour
         officeMaterial.SetFloat("_camera_angle", cameraAngle);
     }
 
+    private void OnMouseClick(InputAction.CallbackContext context)
+    {
+        if (CamsManager.Singleton.inCams)
+        {
+            return;
+        }
+
+        if (context.ReadValue<float>() == 0f)
+        {
+            RectTransform rectTransform = officeOverlayImg.rectTransform;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, GameManager.Singleton.mousePos, null, out Vector2 localClickPos);
+
+            localClickPos.x = (rectTransform.rect.xMin * -1) - (localClickPos.x * -1);
+            localClickPos.y = (rectTransform.rect.yMin * -1) - (localClickPos.y * -1);
+
+            Vector2 viewportClick = new(localClickPos.x / rectTransform.rect.size.x, localClickPos.y / rectTransform.rect.size.y);
+
+            LayerMask layer = LayerMask.GetMask("OfficeButtons");
+
+            Ray ray = officeOverlayCam.ViewportPointToRay(new Vector3(viewportClick.x, viewportClick.y, 0f));
+            RaycastHit2D hit = Physics2D.GetRayIntersection(ray, Mathf.Infinity, layer);
+
+            if (hit)
+            {
+                Debug.Log("Hit: " + hit.collider.name);
+
+                if (hit.collider == null) return;
+
+                if (hit.collider.TryGetComponent(out BtnController btn))
+                {
+                    btn.ButtonPressed();
+                }
+            }
+            else
+            {
+                Debug.Log("No hit");
+            }
+        }
+    }
+
     public void DoorLightView(bool isLeft, bool isOn)
     {
         if (isLeft)
@@ -176,38 +221,6 @@ public class OfficeManager : MonoBehaviour
         {
             officeOverlayRenderer.sprite = null;
         }
-    }
-
-    // remove when finished doing texture
-    public Texture2D CombineTextures(Texture2D[] textureLayers)
-    {
-        if (textureLayers == null || textureLayers.Length == 0)
-        {
-            Debug.LogError("OfficeManager: TextureLayers is either null or empty.");
-            Debug.Break();
-        }
-
-        int width = textureLayers[0].width;
-        int height = textureLayers[0].height;
-
-        Texture2D finalTexture = new(width, height, TextureFormat.RGBA32, false);
-
-        Color[] finalPixels = textureLayers[0].GetPixels();
-
-        for (int i = 1; i < textureLayers.Length; i++)
-        {
-            Color[] layerPixels = textureLayers[i].GetPixels();
-
-            for (int p = 0; p < finalPixels.Length; p++)
-            {
-                finalPixels[p] = Color.Lerp(finalPixels[p], layerPixels[p], layerPixels[p].a);
-            }
-        }
-
-        finalTexture.SetPixels(finalPixels);
-        finalTexture.Apply();
-
-        return finalTexture;
     }
 
     private void OnOutage()
