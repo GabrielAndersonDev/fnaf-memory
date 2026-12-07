@@ -51,7 +51,6 @@ public class OfficeManager : MonoBehaviour
     // this should have a min of -1 max of 1 where max is the left edge and min is right edge of sprite
     float cameraAngle;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         if (Singleton != null && Singleton != this)
