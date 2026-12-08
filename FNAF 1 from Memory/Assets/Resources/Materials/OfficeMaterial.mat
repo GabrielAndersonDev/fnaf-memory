@@ -76,7 +76,7 @@ Material:
     m_Floats:
     - _EnableExternalAlpha: 0
     - _ZWrite: 0
-    - _camera_angle: -0.22
+    - _camera_angle: -0.16163109
     - _camera_pos: 0
     - _fov: 0.814
     - _margin: 0.33

@@ -168,34 +168,129 @@ public class OfficeManager : MonoBehaviour
 
         if (context.ReadValue<float>() == 0f)
         {
-            RectTransform rectTransform = officeOverlayImg.rectTransform;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, GameManager.Singleton.mousePos, null, out Vector2 localClickPos);
-
-            localClickPos.x = (rectTransform.rect.xMin * -1) - (localClickPos.x * -1);
-            localClickPos.y = (rectTransform.rect.yMin * -1) - (localClickPos.y * -1);
-
-            Vector2 viewportClick = new(localClickPos.x / rectTransform.rect.size.x, localClickPos.y / rectTransform.rect.size.y);
-
-            LayerMask layer = LayerMask.GetMask("OfficeButtons");
-
-            Ray ray = officeOverlayCam.ViewportPointToRay(new Vector3(viewportClick.x, viewportClick.y, 0f));
-            RaycastHit2D hit = Physics2D.GetRayIntersection(ray, Mathf.Infinity, layer);
-
-            if (hit)
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(officeOverlayImg.rectTransform, GameManager.Singleton.mousePos, Camera.main, out Vector2 localPoint))
             {
-                Debug.Log("Hit: " + hit.collider.name);
+                Debug.LogError("Failed to convert mouse position to local point in RawImage");
+                return;
+            }
 
-                if (hit.collider == null) return;
+            Debug.Log("LocalPoint pre-alt: " + localPoint);
 
-                if (hit.collider.TryGetComponent(out BtnController btn))
-                {
-                    btn.ButtonPressed();
-                }
+            Vector2 uv = Rect.PointToNormalized(officeOverlayImg.rectTransform.rect, localPoint);
+
+            Rect uvRect = officeOverlayImg.uvRect;
+            uv = new Vector2(
+                uvRect.x + (uv.x * uvRect.width),
+                uvRect.y + (uv.y * uvRect.height)
+            );
+
+            float xPos = uv.x;
+            float yPos = uv.y;
+            float fov = officeMaterial.GetFloat("_fov");
+            float margin = officeMaterial.GetFloat("_margin");
+            float verticalStrength = officeMaterial.GetFloat("_vertical_strength");
+
+            float adjustedX = ((Mathf.Tan((xPos - 0.5f) * fov) + cameraAngle) / Mathf.Tan(fov)) + 0.5f;
+            float adjustedY = Mathf.Lerp(1f, ((Mathf.Cos((adjustedX + 0.5f) * Mathf.PI) * 0.5f) + 0.5f), Mathf.Abs(verticalStrength));
+
+            if (verticalStrength < 0)
+            {
+                adjustedY = (1f - adjustedY) + 1f;
+            }
+
+            adjustedY = ((yPos - 0.5f) * adjustedY) + 0.5f;
+            float marg = Mathf.Abs(verticalStrength) * margin;
+            adjustedY = Mathf.Lerp(marg, 1 - marg, adjustedY);
+
+            uv = new Vector2(
+                adjustedX,
+                adjustedY
+            );
+
+            Ray ray = officeOverlayCam.ViewportPointToRay(uv);
+            Debug.Log(ray);
+            RaycastHit2D hit = Physics2D.GetRayIntersection(ray, Mathf.Infinity, LayerMask.GetMask("OfficeSprites"));
+
+            if (hit.collider != null && hit.collider.TryGetComponent(out BtnController btn))
+            {
+                Debug.Log("Hit btn: " + btn.name);
+                btn.ButtonPressed();
             }
             else
             {
                 Debug.Log("No hit");
             }
+
+            //RaycastHit2D hit = Physics2D.Raycast(GameManager.Singleton.mousePos, Vector2.zero, Mathf.Infinity, LayerMask.GetMask("RawImage"));
+
+            //Debug.Log(hit.collider);
+
+            //if (hit.collider != null && hit.collider.TryGetComponent(out RawImage image))
+            //{
+            //    Vector2 localPos = image.rectTransform.InverseTransformPoint(GameManager.Singleton.mousePos);
+            //    Vector2 spriteSize = image.rectTransform.sizeDelta;
+
+            //    Vector2 pivotOffset = new Vector2(image.rectTransform.pivot.x * spriteSize.x, image.rectTransform.pivot.y * spriteSize.y);
+            //    Vector2 uv = (localPos + pivotOffset) / spriteSize;
+
+            //    Rect texRect = image.uvRect;
+            //    int pixelX = Mathf.FloorToInt(uv.x * texRect.width);
+            //    int pixelY = Mathf.FloorToInt(uv.y * texRect.height);
+
+            //    Ray ray = officeOverlayCam.ScreenPointToRay(new(pixelX, pixelY));
+            //    LayerMask layer = LayerMask.GetMask("OfficeButtons");
+
+            //    RaycastHit2D rayHit = Physics2D.GetRayIntersection(ray, Mathf.Infinity, layer);
+
+            //    if (rayHit.collider.TryGetComponent(out BtnController btn))
+            //    {
+            //        Debug.Log("Hit btn: " + btn.name);
+            //        btn.ButtonPressed();
+            //    }
+            //    else
+            //    {
+            //        Debug.Log("No hit");
+            //    }
+            //}
+            //else
+            //{
+            //    Debug.Log("No hit on RawImage");
+            //}
+            //LayerMask rawMask = LayerMask.GetMask("RawImage");
+
+            //Debug.Log(GameManager.Singleton.mousePos);
+
+            //if (!Physics.Raycast(Camera.main.ScreenPointToRay(GameManager.Singleton.mousePos), out RaycastHit hit, Mathf.Infinity, rawMask))
+            //{
+            //    Debug.Log("Failed to hit anything.");
+            //    Debug.Log(hit.collider);
+            //    return;
+            //}
+
+            //RawImage img = hit.transform.GetComponent<RawImage>();
+            //MeshCollider collider = hit.collider as MeshCollider;
+
+            //if (img == null || img.material == null || img.mainTexture == null || collider == null) return;
+
+            //Texture2D tex = img.mainTexture as Texture2D;
+            //Vector2 pixelUV = hit.textureCoord;
+            //pixelUV.x *= tex.width;
+            //pixelUV.y *= tex.height;
+
+            //Ray ray = officeOverlayCam.ScreenPointToRay(pixelUV);
+            //LayerMask layer = LayerMask.GetMask("OfficeButtons");
+
+            //RaycastHit2D rayHit = Physics2D.GetRayIntersection(ray, Mathf.Infinity, layer);
+
+            //if (rayHit.collider.TryGetComponent(out BtnController btn))
+            //{
+            //    Debug.Log("Hit btn: " + btn.name);
+            //    btn.ButtonPressed();
+            //}
+            //else
+            //{
+            //    Debug.Log("No hit");
+            //}
         }
     }
 
