@@ -19,6 +19,8 @@ public class BtnController : MonoBehaviour
     public bool isPressed;
     public bool isDisabled;
 
+    public SpriteRenderer idRenderer;
+
     private Coroutine FlickerRoutine;
 
     public void InitBtn(Sprite pressed, Sprite normal)
