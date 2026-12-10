@@ -156,8 +156,15 @@ public abstract class AnimData : ScriptableObject
         return selectedCam;
     }
 
+    public virtual IEnumerator InOffice()
+    {
+
+    }
+
     public virtual void Jumpscare(bool isCamUp)
     {
+        CamsManager.Singleton.OnCamFlip -= Jumpscare;
+
         GameUIManager.Singleton.PlayJumpscare(animatronic, isCamUp);
     }
 

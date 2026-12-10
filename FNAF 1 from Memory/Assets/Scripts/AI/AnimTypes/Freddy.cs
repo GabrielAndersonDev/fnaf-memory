@@ -32,7 +32,6 @@ public class Freddy : AnimData
                     }
                     else
                     {
-                        OfficeManager.Singleton.isRDoorBtnDisabled = true;
                         CamsManager.Singleton.OnCamFlip += Jumpscare;
                     }
                 }

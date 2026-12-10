@@ -82,6 +82,8 @@ public class BtnController : MonoBehaviour
 
     public void ButtonPressed()
     {
+        if (isDisabled) return;
+
         isPressed = !isPressed;
 
         OfficeManager.Singleton.ButtonPressed(isLeft, isLight, isPressed);
