@@ -80,6 +80,7 @@ public abstract class AnimData : ScriptableObject
             case CamEnum.RDoor:
                 if (!OfficeManager.Singleton.rightDoor.isClosed)
                 {
+                    Debug.Log("Right door is open on movement opportunity");
                     if (CamsManager.Singleton.inCams)
                     {
                         AIManager.Singleton.UpdateAnimLocation(animatronic, CamEnum.Office);

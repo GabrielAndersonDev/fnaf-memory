@@ -76,11 +76,11 @@ Material:
     m_Floats:
     - _EnableExternalAlpha: 0
     - _ZWrite: 0
-    - _camera_angle: -0.22
+    - _camera_angle: 0.22
     - _camera_pos: 0
-    - _fov: 0.683
-    - _margin: 0.312
-    - _vertical_strength: 0.64
+    - _fov: 0.795
+    - _margin: 0.28
+    - _vertical_strength: 0.33
     - _x_posiiton: 0
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}

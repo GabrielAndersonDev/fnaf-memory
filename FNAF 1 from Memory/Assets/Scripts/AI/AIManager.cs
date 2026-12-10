@@ -167,7 +167,7 @@ public class AIManager : MonoBehaviour
             else if (newLocation == CamEnum.RDoor
                 || prevLocation == CamEnum.RDoor)
             {
-                AnimAtDoor.Invoke(true, newLocation == CamEnum.RDoor);
+                AnimAtDoor.Invoke(false, newLocation == CamEnum.RDoor);
             }
 
             if (CamsManager.Singleton.inCams)
