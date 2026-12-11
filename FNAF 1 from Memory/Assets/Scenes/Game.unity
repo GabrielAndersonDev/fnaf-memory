@@ -1032,15 +1032,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8a8587fc6042264c839431ba8a72e97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OfficeManager
-  buttons:
-  - {fileID: 123865046}
+  leftBtns:
   - {fileID: 1683085553}
-  - {fileID: 1135864233}
+  - {fileID: 123865046}
+  rightBtns:
   - {fileID: 1926938815}
+  - {fileID: 1135864233}
   leftDoor: {fileID: 1672445933}
   rightDoor: {fileID: 990262790}
-  isLDoorBtnDisabled: 0
-  isRDoorBtnDisabled: 0
   lightNormalBtn: {fileID: 5144359558293670180, guid: 3a099f250ed69654db1ee683045e8037, type: 3}
   lightPressedBtn: {fileID: 6139477151389091499, guid: ecb287a4b47ed3443ba61ec856f6a96e, type: 3}
   doorNormalBtn: {fileID: 3924007626881736907, guid: c39f0c146670a7d429715ccfca80862f, type: 3}

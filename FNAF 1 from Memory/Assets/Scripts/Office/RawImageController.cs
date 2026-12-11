@@ -122,12 +122,6 @@ public class RawImageController : MonoBehaviour
 
             if (colorToBtnDictionary.TryGetValue(hitColor, out BtnController btn))
             {
-                if (!btn.isLight)
-                {
-                    if (btn.isLeft && OfficeManager.Singleton.isLDoorBtnDisabled) return;
-                    if (!btn.isLeft && OfficeManager.Singleton.isRDoorBtnDisabled) return;
-                }
-
                 btn.ButtonPressed();
             }
             else

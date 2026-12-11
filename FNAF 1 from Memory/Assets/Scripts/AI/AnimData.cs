@@ -68,7 +68,7 @@ public abstract class AnimData : ScriptableObject
                     }
                     else
                     {
-                        OfficeManager.Singleton.isLDoorBtnDisabled = true;
+                        OfficeManager.Singleton.DisableBtn(true, false, true);
                         CamsManager.Singleton.OnCamFlip += Jumpscare;
                     }
                 }
@@ -87,7 +87,7 @@ public abstract class AnimData : ScriptableObject
                     }
                     else
                     {
-                        OfficeManager.Singleton.isRDoorBtnDisabled = true;
+                        OfficeManager.Singleton.DisableBtn(false, false, true);
                         CamsManager.Singleton.OnCamFlip += Jumpscare;
                     }
                 }

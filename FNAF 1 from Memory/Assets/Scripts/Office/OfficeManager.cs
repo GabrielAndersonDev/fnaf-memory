@@ -9,16 +9,16 @@ public class OfficeManager : MonoBehaviour
 {
     public static OfficeManager Singleton { get; private set; }
 
+    // 0 is light, 1 is door
     [SerializeField]
-    BtnController[] buttons;
+    BtnController[] leftBtns;
+    [SerializeField]
+    BtnController[] rightBtns;
 
     public event Action<bool, bool, bool> BtnPressed;
 
     public DoorController leftDoor;
     public DoorController rightDoor;
-
-    public bool isLDoorBtnDisabled;
-    public bool isRDoorBtnDisabled;
 
     [SerializeField]
     Sprite lightNormalBtn;
@@ -77,21 +77,42 @@ public class OfficeManager : MonoBehaviour
 
     private void AssignButtons()
     {
-        foreach (BtnController btn in buttons)
+        RunBtnAssign(leftBtns);
+        RunBtnAssign(rightBtns);
+    }
+
+    private void RunBtnAssign(BtnController[] btns)
+    {
+        for (int i = 0; i < btns.Length; i++)
         {
-            Sprite pressed;
-            Sprite normal;
-
-            pressed = btn.isLight ? lightPressedBtn : doorPressedBtn;
-            normal = btn.isLight ? lightNormalBtn : doorNormalBtn;
-
-            btn.InitBtn(pressed, normal);
+            if (btns[i].isLight)
+            {
+                btns[i].InitBtn(lightPressedBtn, lightNormalBtn);
+            }
+            else
+            {
+                btns[i].InitBtn(doorPressedBtn, doorNormalBtn);
+            }
         }
     }
 
     public void ButtonPressed(bool isLeft, bool isLight, bool isPressed)
     {
         BtnPressed.Invoke(isLeft, isLight, isPressed);
+    }
+
+    public void DisableBtn(bool isLeft, bool isLight, bool setDisable)
+    {
+        int btn = isLight ? 0 : 1;
+
+        if (isLeft)
+        {
+            leftBtns[btn].isDisabled = setDisable;
+        }
+        else
+        {
+            rightBtns[btn].isDisabled = setDisable;
+        }
     }
 
     private void OnDisable()
