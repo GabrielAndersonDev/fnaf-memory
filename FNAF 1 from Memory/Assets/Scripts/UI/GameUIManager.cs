@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using System.Collections.Generic;
 
+[RequireComponent(typeof(HallucinationController))]
 public class GameUIManager : MonoBehaviour
 {
     // may remove if i get events working well idk
@@ -16,6 +17,10 @@ public class GameUIManager : MonoBehaviour
     [SerializeField]
     GameObject baseGameUIObject;
     VisualElement baseGameUI;
+
+    [SerializeField]
+    GameObject overlayObject;
+    VisualElement overlayUI;
 
     Box flipContainer;
     [SerializeField]
@@ -46,6 +51,8 @@ public class GameUIManager : MonoBehaviour
     [SerializeField]
     private Animation[] freddyOutageAnim;
 
+    HallucinationController hallucinationController;
+
     private void Awake()
     {
         if (Singleton != null && Singleton != this)
@@ -61,6 +68,7 @@ public class GameUIManager : MonoBehaviour
 
     private void Start()
     {
+        hallucinationController = GetComponent<HallucinationController>();
         InitUI();
         InitAnimJumpDictionary();
     }
@@ -69,6 +77,7 @@ public class GameUIManager : MonoBehaviour
     {
         camsUI = camsObject.GetComponent<UIDocument>().rootVisualElement;
         baseGameUI = baseGameUIObject.GetComponent<UIDocument>().rootVisualElement;
+        overlayUI = overlayObject.GetComponent<UIDocument>().rootVisualElement;
 
         powerText = baseGameUI.Q<TextElement>("power-text");
         powerUseSpriteContainer = baseGameUI.Q<Box>("power-use-sprite-container");
@@ -125,6 +134,20 @@ public class GameUIManager : MonoBehaviour
         }
     }
 
+    private void InitHallucination()
+    {
+        Box container = overlayUI.Q<Box>("hallucination-container");
+        Image faceImg = overlayUI.Q<Image>("face-img");
+        Box itsMeContainer = overlayUI.Q<Box>("its-me-container");
+
+        hallucinationController.Init(container, faceImg, itsMeContainer);
+    }
+
+    public void TriggerHallucination(bool setOn)
+    {
+        StartCoroutine(hallucinationController.ToggleHallucination(setOn));
+    }
+
     void AddFlipElement()
     {
         var flip = flipElementAsset.Instantiate();
@@ -134,18 +157,6 @@ public class GameUIManager : MonoBehaviour
         element.RegisterCallback<PointerEnterEvent>(FlipPointerEnter);
 
         flipContainer.Add(element);
-    }
-
-    private void OnDisable()
-    {
-        flipContainer.UnregisterCallback<PointerEnterEvent>(FlipPointerEnter);
-        CamsManager.Singleton.OnCamFlip -= CamFlipUIToggle;
-        CamsManager.Singleton.OnCamSwitch -= UpdateCamUI;
-        PowerManager.Singleton.Power -= UpdatePower;
-        PowerManager.Singleton.PowerOutage -= OnOutage;
-        NightManager.Singleton.HourChange -= UpdateHour;
-        GameManager.Singleton.KillPlayer -= OnGameEnd;
-        GameManager.Singleton.NightWin -= OnGameEnd;
     }
 
     private void FlipPointerEnter(PointerEnterEvent evt)
@@ -293,11 +304,25 @@ public class GameUIManager : MonoBehaviour
         baseGameUI.style.display = DisplayStyle.None;
     }
 
-    private void OnGameEnd()
+    private void OnDisable()
     {
+        flipContainer.UnregisterCallback<PointerEnterEvent>(FlipPointerEnter);
         CamsManager.Singleton.OnCamFlip -= CamFlipUIToggle;
         CamsManager.Singleton.OnCamSwitch -= UpdateCamUI;
         PowerManager.Singleton.Power -= UpdatePower;
+        PowerManager.Singleton.PowerOutage -= OnOutage;
+        NightManager.Singleton.HourChange -= UpdateHour;
+        GameManager.Singleton.KillPlayer -= OnGameEnd;
+        GameManager.Singleton.NightWin -= OnGameEnd;
+    }
+
+    private void OnGameEnd()
+    {
+        flipContainer.UnregisterCallback<PointerEnterEvent>(FlipPointerEnter);
+        CamsManager.Singleton.OnCamFlip -= CamFlipUIToggle;
+        CamsManager.Singleton.OnCamSwitch -= UpdateCamUI;
+        PowerManager.Singleton.Power -= UpdatePower;
+        PowerManager.Singleton.PowerOutage -= OnOutage;
         NightManager.Singleton.HourChange -= UpdateHour;
         GameManager.Singleton.KillPlayer -= OnGameEnd;
         GameManager.Singleton.NightWin -= OnGameEnd;

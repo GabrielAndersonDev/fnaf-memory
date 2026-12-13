@@ -1,0 +1,20 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/OverlayUI/OverlayUSS.uss?fileID=7433441132597879392&amp;guid=ffc92bc8c62df224f8799a1000bd9c55&amp;type=3#OverlayUSS"/>
+    <ui:VisualElement name="root">
+        <ui:Box name="hallucination-container">
+            <ui:Image name="face-img" />
+            <ui:Box name="its-me-container">
+            </ui:Box>
+        </ui:Box>
+
+        <ui:Box name="night-intro-container">
+            <ui:Image name="intro-img" />
+            <ui:Box name=intro-text-container>
+                <ui:TextElement name="intro-main-text" />
+                <ui:TextElement name="intro-sub-text" />
+            </ui:Box>
+        </ui:Box>
+
+        <ui:Image name="full-overlay-img" />
+    </ui:VisualElement>
+</ui:UXML>
