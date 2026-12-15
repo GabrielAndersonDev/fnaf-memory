@@ -60,7 +60,7 @@ public class HallucinationController : MonoBehaviour
         box.style.display = DisplayStyle.None;
     }
 
-    // randomly pick different locations for the its me, and decide cycle of glitches. this will eventually include noises
+    // randomly pick different locations for the its me, and decide cycle of glitches. will add other variations of freddy ? to make him seem more likely. this will eventually include noises
     public IEnumerator FaceRoutine()
     {
         while (true)
