@@ -148,7 +148,7 @@ public abstract class AnimData : ScriptableObject
 
         if (selectedCam == CamEnum.None)
         {
-            Debug.LogError("AnimData: Failed to choose new CamEnum locaation.");
+            Debug.LogError("AnimData: Failed to choose new CamEnum location.");
             Debug.Break();
             return selectedCam;
         }
