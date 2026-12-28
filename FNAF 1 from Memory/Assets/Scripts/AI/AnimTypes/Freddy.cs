@@ -10,6 +10,12 @@ public class Freddy : AnimData
     {
         CamEnum currentCam = AIManager.Singleton.AnimLocations[animatronic];
 
+        int rollHallucination = Random.Range(0, 2);
+        if (rollHallucination == 0)
+        {
+            GameUIManager.Singleton.TriggerHallucination(true);
+        }
+
         // Freddy laugh
 
         switch (currentCam)

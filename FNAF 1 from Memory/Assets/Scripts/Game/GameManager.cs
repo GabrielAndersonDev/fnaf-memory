@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
@@ -74,19 +75,26 @@ public class GameManager : MonoBehaviour
         mousePos = point.ReadValue<Vector2>();
     }
 
-    public void StartGame(int night)
+    public IEnumerator StartGame(int night)
     {
         this.night = night;
         isGameOver = false;
+        bool isNewSave = false;
 
         // Function for swapping scenes to gaameplay and taking in night and difficulty info
         if (SaveManager.Singleton.isNewSave)
         {
-            // load newspaper
-            Debug.LogWarning("Loads the newspaper here");
+            isNewSave = true;
         }
 
-        SceneManager.LoadScene("Game", LoadSceneMode.Single);
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("Game", LoadSceneMode.Single);
+
+        while (!asyncLoad.isDone)
+        {
+            yield return null;
+        }
+
+        StartCoroutine(GameUIManager.Singleton.StartNightDisplay(isNewSave));
     }
 
     public void StartCustomNight(AnimDifficulty difficulty)
@@ -101,7 +109,14 @@ public class GameManager : MonoBehaviour
         }
 
         CustomDifficulty = difficulty;
-        StartGame(difficulty.night);
+        StartCoroutine(StartGame(difficulty.night));
+    }
+
+    public void BeginNight()
+    {
+        NightManager.Singleton.BeginNightManager();
+        PowerManager.Singleton.BeginPowerManager();
+        AIManager.Singleton.BeginAIManager();
     }
 
     public void OnKillPlayer()

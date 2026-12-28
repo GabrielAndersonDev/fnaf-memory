@@ -20,6 +20,8 @@ public class PowerManager : MonoBehaviour
     public event Action PowerOutage;
     private bool isOutage;
 
+    private bool isNightStarted = false;
+
     private void Awake()
     {
         if (Singleton != null && Singleton != this)
@@ -34,7 +36,7 @@ public class PowerManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    public void BeginPowerManager()
     {
         foxyHitMult = 1;
         PowerFloat = 100f;
@@ -42,11 +44,18 @@ public class PowerManager : MonoBehaviour
         isOutage = false;
 
         AssignInUseChange();
+
+        isNightStarted = true;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (!isNightStarted)
+        {
+            return;
+        }
+
         if (GameManager.Singleton.isGameOver)
         {
             return;

@@ -53,7 +53,7 @@ public class AIManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    public void BeginAIManager()
     {
         InitAIManager();
     }
@@ -170,12 +170,24 @@ public class AIManager : MonoBehaviour
                 AnimAtDoor.Invoke(false, newLocation == CamEnum.RDoor);
             }
 
+            if (newLocation == CamEnum.Office)
+            {
+                if (AnimCoroutines[(int)anim] != null)
+                {
+                    StopCoroutine(AnimCoroutines[(int)anim]);
+                    AnimCoroutines[(int)anim] = null;
+                }
+
+                AnimCoroutines[(int)anim] ??= StartCoroutine(AnimEnumToDataDictionary[anim].InOffice());
+            }
+
             if (CamsManager.Singleton.inCams)
             {
                 CamEnum currentCam = CamsManager.Singleton.currentCam;
 
                 if (currentCam == newLocation
                     || currentCam == prevLocation)
+
                 {
                     // play shitrate effect
                     CamsManager.Singleton.SwitchCam(currentCam);

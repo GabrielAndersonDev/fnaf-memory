@@ -2,6 +2,7 @@ using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System.Collections;
 using System.Collections.Generic;
 
 [RequireComponent(typeof(HallucinationController))]
@@ -43,6 +44,9 @@ public class GameUIManager : MonoBehaviour
     Image camNavSprite;
 
     [SerializeField]
+    Sprite magazine;
+
+    [SerializeField]
     private AnimatronicEnum[] animList;
     [SerializeField]
     private Animation[] jumpscareList;
@@ -52,6 +56,9 @@ public class GameUIManager : MonoBehaviour
     private Animation[] freddyOutageAnim;
 
     HallucinationController hallucinationController;
+
+    private readonly WaitForSeconds waitForTenSeconds = new(10f);
+    private readonly WaitForSeconds waitforThreeSeconds = new(3f);
 
     private void Awake()
     {
@@ -97,6 +104,8 @@ public class GameUIManager : MonoBehaviour
         SetButtonControls();
 
         baseGameUI.BringToFront();
+
+        InitHallucination();
 
         CamsManager.Singleton.OnCamFlip += CamFlipUIToggle;
         CamFlipUIToggle(CamsManager.Singleton.inCams);
@@ -146,6 +155,71 @@ public class GameUIManager : MonoBehaviour
     public void TriggerHallucination(bool setOn)
     {
         StartCoroutine(hallucinationController.ToggleHallucination(setOn));
+    }
+
+    public IEnumerator StartNightDisplay(bool isNewSave)
+    {
+        Image introImg = overlayUI.Q<Image>("intro-img");
+        TextElement main = overlayUI.Q<TextElement>("intro-main-text");
+        TextElement sub = overlayUI.Q<TextElement>("intro-sub-text");
+
+        overlayUI.style.display = DisplayStyle.Flex;
+
+        // Starts with newspaper on new game, or ignores and goes straight to 12 AM - night # otherwise. I think fades out but doesn't fade in?
+        if (isNewSave)
+        {
+            introImg.sprite = magazine;
+            introImg.style.color = new Color(0, 0, 0, 0);
+            introImg.style.display = DisplayStyle.Flex;
+
+            main.text = "12 AM";
+            sub.text = "Night " + GameManager.Singleton.night.ToString();
+
+            float alpha = 0;
+
+            while (alpha != 1)
+            {
+                alpha = Mathf.Lerp(alpha, 1f, 0.2f * Time.deltaTime);
+                introImg.style.color = new Color(0, 0, 0, alpha);
+            }
+
+            yield return waitForTenSeconds;
+
+            while (alpha != 0)
+            {
+                alpha = Mathf.Lerp(alpha, 0f, 0.2f * Time.deltaTime);
+                introImg.style.color = new Color(0, 0, 0, alpha);
+            }
+        }
+        else
+        {
+            main.text = "12 AM";
+            sub.text = "Night " + GameManager.Singleton.night.ToString();
+        }
+
+        yield return waitforThreeSeconds;
+
+        float textAlpha = 1f;
+
+        while (textAlpha != 0f)
+        {
+            textAlpha = Mathf.Lerp(textAlpha, 0f, 0.2f * Time.deltaTime);
+            main.style.color = new Color(0, 0, 0, textAlpha);
+            sub.style.color = new Color(0, 0, 0, textAlpha);
+        }
+
+        float bgAlpha = 1f;
+
+        while (bgAlpha != 0f)
+        {
+            bgAlpha = Mathf.Lerp(bgAlpha, 0f, 0.2f * Time.deltaTime);
+            overlayUI.style.backgroundColor = new Color(0, 0, 0, bgAlpha);
+        }
+
+        overlayUI.style.display = DisplayStyle.None;
+        overlayUI.style.backgroundColor = new Color(0, 0, 0, 1f);
+
+        GameManager.Singleton.BeginNight();
     }
 
     void AddFlipElement()
@@ -285,6 +359,7 @@ public class GameUIManager : MonoBehaviour
     public void PlayJumpscare(AnimatronicEnum anim, bool isCamUp)
     {
         Debug.Log("You just got JUMPSCARED by " + anim + "!!! LOSER!!!!");
+        TriggerHallucination(false);
 
         if (isCamUp)
         {
@@ -300,6 +375,7 @@ public class GameUIManager : MonoBehaviour
 
     private void OnOutage()
     {
+        TriggerHallucination(false);
         baseGameUI.SetEnabled(false);
         baseGameUI.style.display = DisplayStyle.None;
     }
@@ -318,6 +394,7 @@ public class GameUIManager : MonoBehaviour
 
     private void OnGameEnd()
     {
+        TriggerHallucination(false);
         flipContainer.UnregisterCallback<PointerEnterEvent>(FlipPointerEnter);
         CamsManager.Singleton.OnCamFlip -= CamFlipUIToggle;
         CamsManager.Singleton.OnCamSwitch -= UpdateCamUI;

@@ -18,7 +18,6 @@ public class HallucinationController : MonoBehaviour
     Sprite[] faceArr;
 
     Coroutine FaceCoroutine;
-    Coroutine ItsMeCoroutine;
 
     public void Init(Box container, Image faceImg, Box itsMeContainer)
     {
@@ -36,11 +35,12 @@ public class HallucinationController : MonoBehaviour
     {
         if (setOn)
         {
+            Debug.Log("Hallucination is being activated.");
             box.style.display = DisplayStyle.Flex;
             float time = Random.Range(1f, 3f);
 
             FaceCoroutine ??= StartCoroutine(FaceRoutine());
-            ItsMeCoroutine ??= StartCoroutine(ItsMeGroup());
+            ItsMeGroup();
 
             yield return new WaitForSeconds(time);
         }
@@ -51,12 +51,7 @@ public class HallucinationController : MonoBehaviour
             FaceCoroutine = null;
         }
 
-        if (ItsMeCoroutine != null)
-        {
-            StopCoroutine(ItsMeCoroutine);
-            ItsMeCoroutine = null;
-        }
-
+        RemoveItsMe();
         box.style.display = DisplayStyle.None;
     }
 
@@ -73,18 +68,25 @@ public class HallucinationController : MonoBehaviour
         }
     }
 
-    private IEnumerator ItsMeGroup()
+    private void ItsMeGroup()
     {
-        while (true)
+        if (itsMeBox.childCount > 0)
         {
-            int count = Random.Range(1, 5);
-
-            for (int i = 0; i < count; i++)
-            {
-                StartCoroutine(ItsMe());
-            }
+            itsMeBox.Clear();
         }
-        yield return null;
+
+        int count = Random.Range(1, 5);
+
+        for (int i = 0; i < count; i++)
+        {
+            StartCoroutine(ItsMe());
+        }
+    }
+
+    private void RemoveItsMe()
+    {
+        StopCoroutine(ItsMe());
+        itsMeBox.Clear();
     }
 
     private IEnumerator ItsMe()
@@ -97,7 +99,7 @@ public class HallucinationController : MonoBehaviour
         {
             element.style.display = DisplayStyle.None;
 
-            int fontSize = Random.Range(15, 25);
+            int fontSize = Random.Range(20, 45);
             text.style.fontSize = fontSize;
 
             float x = Random.Range(0f, maxX);
@@ -105,6 +107,8 @@ public class HallucinationController : MonoBehaviour
 
             element.style.left = x;
             element.style.top = y;
+
+            itsMeBox.Add(element);
 
             float startTime = Random.Range(0f, 1f);
             yield return new WaitForSeconds(startTime);
@@ -115,9 +119,24 @@ public class HallucinationController : MonoBehaviour
 
             for (int i = 0; i < flicker; i++)
             {
-                float flickerWait = Random.Range(0f, 0.5f);
-            }
-        }
+                float flickerWait = Random.Range(0.01f, 0.5f);
+                yield return new WaitForSeconds(flickerWait);
 
+                element.style.display = DisplayStyle.None;
+
+                float onWait = Random.Range(0.01f, 0.3f);
+                yield return new WaitForSeconds(onWait);
+
+                element.style.display = DisplayStyle.Flex;
+            }
+
+            float lastWait = Random.Range(0.0f, 0.5f);
+            yield return new WaitForSeconds(lastWait);
+        }
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
     }
 }

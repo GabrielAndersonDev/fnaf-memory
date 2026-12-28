@@ -34,7 +34,10 @@ public class NightManager : MonoBehaviour
             StopCoroutine(HourRoutine);
             HourRoutine = null;
         }
+    }
 
+    public void BeginNightManager()
+    {
         HourRoutine ??= StartCoroutine(HourCoroutine());
     }
 

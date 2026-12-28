@@ -156,10 +156,33 @@ public abstract class AnimData : ScriptableObject
         return selectedCam;
     }
 
-    //public virtual IEnumerator InOffice()
-    //{
+    public virtual IEnumerator InOffice()
+    {
+        // add breathing sound effect. idr if it's only on freddy though
 
-    //}
+        float waitTime = UnityEngine.Random.Range(3f, 5f);
+
+        yield return new WaitForSeconds(waitTime);
+
+        CamsManager.Singleton.OnCamFlip += OfficeJumpscare;
+
+        float noFlipWait = UnityEngine.Random.Range(3f, 5f);
+        yield return new WaitForSeconds(noFlipWait);
+
+        CamsManager.Singleton.OnCamFlip -= OfficeJumpscare;
+        Jumpscare(CamsManager.Singleton.inCams);
+    }
+
+    public virtual void OfficeJumpscare(bool isCamUp)
+    {
+        if (!isCamUp)
+        {
+            return;
+        }
+
+        CamsManager.Singleton.OnCamFlip -= OfficeJumpscare;
+        Jumpscare(isCamUp);
+    }
 
     public virtual void Jumpscare(bool isCamUp)
     {
@@ -170,6 +193,7 @@ public abstract class AnimData : ScriptableObject
 
     public virtual IEnumerator FreddyOutage()
     {
+        Debug.Log("This animatronic does not use FreddyOutage.");
         yield break;
     }
 }
