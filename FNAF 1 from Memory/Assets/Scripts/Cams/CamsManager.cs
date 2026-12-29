@@ -53,13 +53,13 @@ public class CamsManager : MonoBehaviour
         {
             Singleton = this;
         }
-
-        isCamsDisabled = false;
-        PopulateCamDictionary();
     }
 
-    private void Start()
+    public void BeginCamManager()
     {
+        isCamsDisabled = false;
+        PopulateCamDictionary();
+
         PowerManager.Singleton.PowerOutage += OnOutage;
         camRenderer = GetComponent<SpriteRenderer>();
     }

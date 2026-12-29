@@ -38,6 +38,7 @@ public class PowerManager : MonoBehaviour
 
     public void BeginPowerManager()
     {
+        Debug.Log("Power Manager started.");
         foxyHitMult = 1;
         PowerFloat = 100f;
         inUseCount = 0;

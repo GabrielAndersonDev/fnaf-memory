@@ -1,6 +1,7 @@
 * {
-	background-color: rgba(0, 0, 0, 0);
+	border-width: 0;
 	border-color: rgba(0, 0, 0, 0);
+	background-color: rgba(0, 0, 0, 1);
 }
 
 #root {
@@ -16,6 +17,8 @@
 
 #full-overlay-img {
 	position: absolute;
+	width: 100%;
+	height: 100%;
 }
 
 #its-me-text, #intro-main-text, #intro-sub-text {

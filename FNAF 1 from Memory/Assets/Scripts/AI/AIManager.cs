@@ -55,6 +55,7 @@ public class AIManager : MonoBehaviour
 
     public void BeginAIManager()
     {
+        Debug.Log("AI Manager started.");
         InitAIManager();
     }
 

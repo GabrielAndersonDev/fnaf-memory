@@ -38,6 +38,7 @@ public class NightManager : MonoBehaviour
 
     public void BeginNightManager()
     {
+        Debug.Log("Night Manager started.");
         HourRoutine ??= StartCoroutine(HourCoroutine());
     }
 

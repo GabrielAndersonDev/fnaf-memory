@@ -57,8 +57,8 @@ public class GameUIManager : MonoBehaviour
 
     HallucinationController hallucinationController;
 
-    private readonly WaitForSeconds waitForTenSeconds = new(10f);
-    private readonly WaitForSeconds waitforThreeSeconds = new(3f);
+    private readonly WaitForSeconds waitForFiveSeconds = new(5f);
+    private readonly WaitForSeconds waitForThreeSeconds = new(3f);
 
     private void Awake()
     {
@@ -71,9 +71,13 @@ public class GameUIManager : MonoBehaviour
         {
             Singleton = this;
         }
+
+        overlayUI = overlayObject.GetComponent<UIDocument>().rootVisualElement;
+        camsUI = camsObject.GetComponent<UIDocument>().rootVisualElement;
+        baseGameUI = baseGameUIObject.GetComponent<UIDocument>().rootVisualElement;
     }
 
-    private void Start()
+    public void BeginUIManager()
     {
         hallucinationController = GetComponent<HallucinationController>();
         InitUI();
@@ -82,10 +86,6 @@ public class GameUIManager : MonoBehaviour
 
     private void InitUI()
     {
-        camsUI = camsObject.GetComponent<UIDocument>().rootVisualElement;
-        baseGameUI = baseGameUIObject.GetComponent<UIDocument>().rootVisualElement;
-        overlayUI = overlayObject.GetComponent<UIDocument>().rootVisualElement;
-
         powerText = baseGameUI.Q<TextElement>("power-text");
         powerUseSpriteContainer = baseGameUI.Q<Box>("power-use-sprite-container");
         hourText = baseGameUI.Q<TextElement>("hour-text");
@@ -159,36 +159,52 @@ public class GameUIManager : MonoBehaviour
 
     public IEnumerator StartNightDisplay(bool isNewSave)
     {
+        baseGameUI.style.display = DisplayStyle.None;
+        camsUI.style.display = DisplayStyle.None;
+        overlayUI.BringToFront();
+
         Image introImg = overlayUI.Q<Image>("intro-img");
         TextElement main = overlayUI.Q<TextElement>("intro-main-text");
         TextElement sub = overlayUI.Q<TextElement>("intro-sub-text");
 
         overlayUI.style.display = DisplayStyle.Flex;
+        Box nightIntroBox = overlayUI.Q<Box>("night-intro-container");
+        nightIntroBox.style.display = DisplayStyle.Flex;
+
+        Debug.Log("Setting style to flex");
 
         // Starts with newspaper on new game, or ignores and goes straight to 12 AM - night # otherwise. I think fades out but doesn't fade in?
         if (isNewSave)
         {
+            Debug.Log("Is a new save.");
             introImg.sprite = magazine;
-            introImg.style.color = new Color(0, 0, 0, 0);
+            introImg.style.color = new Color(1, 1, 1, 0);
             introImg.style.display = DisplayStyle.Flex;
 
             main.text = "12 AM";
             sub.text = "Night " + GameManager.Singleton.night.ToString();
 
-            float alpha = 0;
+            float elapsed = 0;
 
-            while (alpha != 1)
+            while (elapsed < 0.5f)
             {
-                alpha = Mathf.Lerp(alpha, 1f, 0.2f * Time.deltaTime);
-                introImg.style.color = new Color(0, 0, 0, alpha);
+                elapsed += Time.deltaTime;
+                float alpha = Mathf.Lerp(0f, 1f, 0.2f);
+                introImg.style.color = new Color(1, 1, 1, alpha);
+                Debug.Log("looping first alpha stuck");
+                yield return null;
             }
 
-            yield return waitForTenSeconds;
+            yield return waitForFiveSeconds;
 
-            while (alpha != 0)
+            float elapsed2 = 0;
+
+            while (elapsed2 < 0.5f)
             {
-                alpha = Mathf.Lerp(alpha, 0f, 0.2f * Time.deltaTime);
-                introImg.style.color = new Color(0, 0, 0, alpha);
+                elapsed2 += Time.deltaTime;
+                float alpha = Mathf.Lerp(1f, 0f, 0.2f);
+                introImg.style.color = new Color(1, 1, 1, alpha);
+                yield return null;
             }
         }
         else
@@ -197,26 +213,48 @@ public class GameUIManager : MonoBehaviour
             sub.text = "Night " + GameManager.Singleton.night.ToString();
         }
 
-        yield return waitforThreeSeconds;
+        introImg.style.display = DisplayStyle.None;
+        main.style.display = DisplayStyle.Flex;
+        sub.style.display = DisplayStyle.Flex;
 
-        float textAlpha = 1f;
+        // check where they're at
 
-        while (textAlpha != 0f)
+        yield return waitForFiveSeconds;
+
+        float textElapsed = 0f;
+
+        while (textElapsed < 0.8f)
         {
-            textAlpha = Mathf.Lerp(textAlpha, 0f, 0.2f * Time.deltaTime);
-            main.style.color = new Color(0, 0, 0, textAlpha);
-            sub.style.color = new Color(0, 0, 0, textAlpha);
+            textElapsed += Time.deltaTime;
+
+            float intensity = Mathf.Clamp01(textElapsed / 0.8f);
+            float textAlpha = Mathf.Lerp(1f, 0f, intensity);
+            main.style.color = new Color(1, 1, 1, textAlpha);
+            sub.style.color = new Color(1, 1, 1, textAlpha);
+            Debug.Log("looping second alpha stuck. TextAlpha: " + textAlpha);
+            yield return null;
         }
 
-        float bgAlpha = 1f;
+        yield return waitForThreeSeconds;
 
-        while (bgAlpha != 0f)
+        float bgElapsed = 0f;
+
+        while (bgElapsed < 0.8f)
         {
-            bgAlpha = Mathf.Lerp(bgAlpha, 0f, 0.2f * Time.deltaTime);
-            overlayUI.style.backgroundColor = new Color(0, 0, 0, bgAlpha);
+            bgElapsed += Time.deltaTime;
+
+            float intensity = Mathf.Clamp01(textElapsed / 0.8f);
+            float bgAlpha = Mathf.Lerp(1f, 0f, intensity);
+            overlayUI.style.backgroundColor = new Color(1, 1, 1, bgAlpha);
+            main.style.color = new Color(1, 1, 1, bgAlpha);
+            sub.style.color = new Color(1, 1, 1, bgAlpha);
+            yield return null;
         }
 
         overlayUI.style.display = DisplayStyle.None;
+        nightIntroBox.style.display = DisplayStyle.Flex;
+        main.style.display = DisplayStyle.None;
+        sub.style.display = DisplayStyle.None;
         overlayUI.style.backgroundColor = new Color(0, 0, 0, 1f);
 
         GameManager.Singleton.BeginNight();

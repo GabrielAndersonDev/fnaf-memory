@@ -67,8 +67,9 @@ public class OfficeManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    public void BeginOfficeManager()
     {
+        Debug.Log("Office Manager started.");
         PowerManager.Singleton.PowerOutage += OnOutage;
         AIManager.Singleton.GFreddyInOffice += GFreddyToggle;
 

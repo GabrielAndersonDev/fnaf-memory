@@ -75,17 +75,18 @@ public class GameManager : MonoBehaviour
         mousePos = point.ReadValue<Vector2>();
     }
 
-    public IEnumerator StartGame(int night)
+    public void StartGame(int night)
+    {
+        StartCoroutine(StartGameRoutine(night));
+    }
+
+    public IEnumerator StartGameRoutine(int night)
     {
         this.night = night;
         isGameOver = false;
-        bool isNewSave = false;
+        bool isNewSave = SaveManager.Singleton.isNewSave;
 
         // Function for swapping scenes to gaameplay and taking in night and difficulty info
-        if (SaveManager.Singleton.isNewSave)
-        {
-            isNewSave = true;
-        }
 
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("Game", LoadSceneMode.Single);
 
@@ -109,7 +110,7 @@ public class GameManager : MonoBehaviour
         }
 
         CustomDifficulty = difficulty;
-        StartCoroutine(StartGame(difficulty.night));
+        StartGame(difficulty.night);
     }
 
     public void BeginNight()
@@ -117,6 +118,9 @@ public class GameManager : MonoBehaviour
         NightManager.Singleton.BeginNightManager();
         PowerManager.Singleton.BeginPowerManager();
         AIManager.Singleton.BeginAIManager();
+        OfficeManager.Singleton.BeginOfficeManager();
+        CamsManager.Singleton.BeginCamManager();
+        GameUIManager.Singleton.BeginUIManager();
     }
 
     public void OnKillPlayer()
