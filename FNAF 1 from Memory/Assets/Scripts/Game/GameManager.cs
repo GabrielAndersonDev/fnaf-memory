@@ -33,6 +33,8 @@ public class GameManager : MonoBehaviour
     public InputAction interact;
     public InputAction move;
 
+    public bool isNewSave { get; private set; }
+
     public void Awake()
     {
         if (Singleton != null && Singleton != this)
@@ -77,25 +79,13 @@ public class GameManager : MonoBehaviour
 
     public void StartGame(int night)
     {
-        StartCoroutine(StartGameRoutine(night));
-    }
-
-    public IEnumerator StartGameRoutine(int night)
-    {
+        isNewSave = SaveManager.Singleton.isNewSave;
         this.night = night;
         isGameOver = false;
-        bool isNewSave = SaveManager.Singleton.isNewSave;
 
         // Function for swapping scenes to gaameplay and taking in night and difficulty info
 
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("Game", LoadSceneMode.Single);
-
-        while (!asyncLoad.isDone)
-        {
-            yield return null;
-        }
-
-        StartCoroutine(GameUIManager.Singleton.StartNightDisplay(isNewSave));
+        SceneManager.LoadScene("Game", LoadSceneMode.Single);
     }
 
     public void StartCustomNight(AnimDifficulty difficulty)

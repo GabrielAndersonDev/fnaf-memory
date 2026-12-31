@@ -71,21 +71,31 @@ public class GameUIManager : MonoBehaviour
         {
             Singleton = this;
         }
+        Debug.Log("awake");
+    }
 
-        overlayUI = overlayObject.GetComponent<UIDocument>().rootVisualElement;
-        camsUI = camsObject.GetComponent<UIDocument>().rootVisualElement;
-        baseGameUI = baseGameUIObject.GetComponent<UIDocument>().rootVisualElement;
+    private void Start()
+    {
+        Debug.Log("start");
+        StartGameUI();
+        StartCoroutine(StartNightDisplay(GameManager.Singleton.isNewSave));
     }
 
     public void BeginUIManager()
     {
-        hallucinationController = GetComponent<HallucinationController>();
+        Debug.Log("UI Manager started.");
         InitUI();
-        InitAnimJumpDictionary();
     }
 
-    private void InitUI()
+    private void StartGameUI()
     {
+        overlayUI = overlayObject.GetComponent<UIDocument>().rootVisualElement;
+        camsUI = camsObject.GetComponent<UIDocument>().rootVisualElement;
+        baseGameUI = baseGameUIObject.GetComponent<UIDocument>().rootVisualElement;
+
+        hallucinationController = GetComponent<HallucinationController>();
+        InitAnimJumpDictionary();
+
         powerText = baseGameUI.Q<TextElement>("power-text");
         powerUseSpriteContainer = baseGameUI.Q<Box>("power-use-sprite-container");
         hourText = baseGameUI.Q<TextElement>("hour-text");
@@ -99,6 +109,11 @@ public class GameUIManager : MonoBehaviour
         camNavSprite = camsUI.Q<Image>("cam-nav-sprite");
 
         camNavSprite.sprite = camNavAsset;
+    }
+
+    private void InitUI()
+    {
+        baseGameUI.style.display = DisplayStyle.Flex;
 
         AddFlipElement();
         SetButtonControls();
@@ -159,16 +174,29 @@ public class GameUIManager : MonoBehaviour
 
     public IEnumerator StartNightDisplay(bool isNewSave)
     {
+        if (baseGameUI == null)
+        {
+            Debug.LogError("baseGameUI is null");
+        }
         baseGameUI.style.display = DisplayStyle.None;
         camsUI.style.display = DisplayStyle.None;
+        overlayUI.style.display = DisplayStyle.Flex;
+        Debug.Log(overlayUI.style.display);
         overlayUI.BringToFront();
 
         Image introImg = overlayUI.Q<Image>("intro-img");
+        yield return new WaitUntil(() => introImg != null);
+
         TextElement main = overlayUI.Q<TextElement>("intro-main-text");
+        yield return new WaitUntil(() => main != null);
+
         TextElement sub = overlayUI.Q<TextElement>("intro-sub-text");
+        yield return new WaitUntil(() => sub != null);
 
         overlayUI.style.display = DisplayStyle.Flex;
         Box nightIntroBox = overlayUI.Q<Box>("night-intro-container");
+        yield return new WaitUntil(() => nightIntroBox != null);
+
         nightIntroBox.style.display = DisplayStyle.Flex;
 
         Debug.Log("Setting style to flex");
