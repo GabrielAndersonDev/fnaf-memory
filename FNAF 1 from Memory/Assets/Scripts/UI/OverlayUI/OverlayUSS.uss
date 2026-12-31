@@ -1,7 +1,7 @@
 * {
 	border-width: 0;
+	background-color: rgba(0, 0, 0, 255);
 	border-color: rgba(0, 0, 0, 0);
-	background-color: rgba(0, 1, 0, 1);
 }
 
 #root {
@@ -23,4 +23,6 @@
 
 #its-me-text, #intro-main-text, #intro-sub-text {
 	color: white;
+	-unity-text-generator: advanced;
+	-unity-text-auto-size: best-fit 55px 75px;
 }

@@ -178,10 +178,11 @@ public class GameUIManager : MonoBehaviour
         {
             Debug.LogError("baseGameUI is null");
         }
+
         baseGameUI.style.display = DisplayStyle.None;
         camsUI.style.display = DisplayStyle.None;
         overlayUI.style.display = DisplayStyle.Flex;
-        Debug.Log(overlayUI.style.display);
+
         overlayUI.BringToFront();
 
         Image introImg = overlayUI.Q<Image>("intro-img");
@@ -197,6 +198,11 @@ public class GameUIManager : MonoBehaviour
         Box nightIntroBox = overlayUI.Q<Box>("night-intro-container");
         yield return new WaitUntil(() => nightIntroBox != null);
 
+        Image fullImg = overlayUI.Q<Image>("full-overlay-img");
+        yield return new WaitUntil(() => fullImg != null);
+
+        fullImg.style.display = DisplayStyle.None;
+
         nightIntroBox.style.display = DisplayStyle.Flex;
 
         Debug.Log("Setting style to flex");
@@ -206,7 +212,7 @@ public class GameUIManager : MonoBehaviour
         {
             Debug.Log("Is a new save.");
             introImg.sprite = magazine;
-            introImg.style.color = new Color(1, 1, 1, 0);
+            introImg.style.color = new Color(0, 0, 0, 0);
             introImg.style.display = DisplayStyle.Flex;
 
             main.text = "12 AM";
@@ -217,8 +223,8 @@ public class GameUIManager : MonoBehaviour
             while (elapsed < 0.5f)
             {
                 elapsed += Time.deltaTime;
-                float alpha = Mathf.Lerp(0f, 1f, 0.2f);
-                introImg.style.color = new Color(1, 1, 1, alpha);
+                float alpha = Mathf.Lerp(0f, 255f, 0.2f);
+                introImg.style.color = new Color(0, 0, 0, alpha);
                 Debug.Log("looping first alpha stuck");
                 yield return null;
             }
@@ -230,8 +236,8 @@ public class GameUIManager : MonoBehaviour
             while (elapsed2 < 0.5f)
             {
                 elapsed2 += Time.deltaTime;
-                float alpha = Mathf.Lerp(1f, 0f, 0.2f);
-                introImg.style.color = new Color(1, 1, 1, alpha);
+                float alpha = Mathf.Lerp(255f, 0f, 0.2f);
+                introImg.style.color = new Color(0, 0, 0, alpha);
                 yield return null;
             }
         }
@@ -256,11 +262,12 @@ public class GameUIManager : MonoBehaviour
             textElapsed += Time.deltaTime;
 
             float intensity = Mathf.Clamp01(textElapsed / 0.8f);
-            float textAlpha = Mathf.Lerp(1f, 0f, intensity);
-            main.style.color = new Color(1, 1, 1, textAlpha);
-            sub.style.color = new Color(1, 1, 1, textAlpha);
+            float textAlpha = Mathf.Lerp(255f, 0f, intensity);
+            main.style.color = new Color(255, 255, 255, textAlpha);
+            sub.style.color = new Color(255, 255, 255, textAlpha);
             Debug.Log("looping second alpha stuck. TextAlpha: " + textAlpha);
-            yield return null;
+            Debug.Log(main.style.color);
+            yield return new WaitForEndOfFrame();
         }
 
         yield return waitForThreeSeconds;
@@ -272,10 +279,10 @@ public class GameUIManager : MonoBehaviour
             bgElapsed += Time.deltaTime;
 
             float intensity = Mathf.Clamp01(textElapsed / 0.8f);
-            float bgAlpha = Mathf.Lerp(1f, 0f, intensity);
-            overlayUI.style.backgroundColor = new Color(1, 1, 1, bgAlpha);
-            main.style.color = new Color(1, 1, 1, bgAlpha);
-            sub.style.color = new Color(1, 1, 1, bgAlpha);
+            float bgAlpha = Mathf.Lerp(255f, 0f, intensity);
+            overlayUI.style.backgroundColor = new Color(255, 255, 255, bgAlpha);
+            main.style.color = new Color(255, 255, 255, bgAlpha);
+            sub.style.color = new Color(255, 255, 255, bgAlpha);
             yield return null;
         }
 
@@ -283,7 +290,7 @@ public class GameUIManager : MonoBehaviour
         nightIntroBox.style.display = DisplayStyle.Flex;
         main.style.display = DisplayStyle.None;
         sub.style.display = DisplayStyle.None;
-        overlayUI.style.backgroundColor = new Color(0, 0, 0, 1f);
+        overlayUI.style.backgroundColor = new Color(0, 0, 0, 255f);
 
         GameManager.Singleton.BeginNight();
     }
